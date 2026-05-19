@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rectificadores CA/CC</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Electrónica de Potencia</p>
+          <h1>Rectificadores CA/CC</h1>
+          <p class="subtitle">Tema 2: rectificadores no controlados con diodos ideales</p>
+        </div>
+        <div class="badges" aria-label="Parámetros base">
+          <span>220 V<sub>AC</sub></span>
+          <span>50 Hz</span>
+          <span>R = 10 Ω</span>
+          <span>L = 100 mH</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="sidebar" aria-label="Circuitos">
+          <div class="sidebar-title">Circuitos del PDF</div>
+          <nav id="caseList" class="case-list"></nav>
+        </aside>
+
+        <section class="workspace">
+          <div class="toolbar">
+            <div>
+              <p id="caseKicker" class="eyebrow">Caso 1</p>
+              <h2 id="caseTitle">Rectificador de media onda carga R</h2>
+            </div>
+            <div class="controls">
+              <button id="playButton" class="icon-button" type="button" aria-label="Pausar animación">
+                <span id="playIcon">II</span>
+              </button>
+              <label class="speed-control" for="speedRange">
+                <span>Velocidad</span>
+                <input id="speedRange" type="range" min="0.25" max="2.5" value="1" step="0.05" />
+              </label>
+            </div>
+          </div>
+
+          <div class="panel-grid">
+            <article class="panel circuit-panel">
+              <div class="panel-heading">
+                <h3>Circuito</h3>
+                <div id="conductBadge" class="conduct-badge">Diodo en espera</div>
+              </div>
+              <canvas id="circuitCanvas" width="960" height="560" aria-label="Circuito animado"></canvas>
+            </article>
+
+            <article class="panel scope-panel">
+              <div class="panel-heading">
+                <h3>Osciloscopio</h3>
+                <div id="scopeTime" class="scope-time">t = 0.00 ms</div>
+              </div>
+              <canvas id="scopeCanvas" width="1120" height="740" aria-label="Formas de onda"></canvas>
+            </article>
+          </div>
+
+          <section class="readout-strip" aria-label="Lecturas instantáneas">
+            <div>
+              <span>V<sub>in</sub></span>
+              <strong id="vinRead">0.0 V</strong>
+            </div>
+            <div>
+              <span>V<sub>out</sub></span>
+              <strong id="voutRead">0.0 V</strong>
+            </div>
+            <div>
+              <span>I<sub>carga</sub></span>
+              <strong id="loadRead">0.00 A</strong>
+            </div>
+            <div>
+              <span>I<sub>línea</sub></span>
+              <strong id="lineRead">0.00 A</strong>
+            </div>
+            <div>
+              <span>V<sub>AK</sub></span>
+              <strong id="diodeRead">0.0 V</strong>
+            </div>
+          </section>
+
+          <section class="formula-panel">
+            <div>
+              <p class="eyebrow">Modelo usado</p>
+              <h3 id="formulaTitle">Media onda con carga R</h3>
+            </div>
+            <p id="formulaText"></p>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

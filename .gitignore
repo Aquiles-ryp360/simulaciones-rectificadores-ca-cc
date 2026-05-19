@@ -1,0 +1,12 @@
+# Archivos locales / material fuente
+*.pdf
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Despliegue local de Vercel
+.vercel/
+
