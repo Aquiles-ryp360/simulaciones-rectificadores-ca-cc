@@ -10,6 +10,13 @@ Proyecto web estático con simulaciones animadas de rectificadores no controlado
 
 Incluye circuito animado con flujo de corriente, lecturas instantáneas y osciloscopio sincronizado.
 
+## Información general
+
+- Simulaciones: Aquiles Taylor Ramos
+- Curso: Electrónica de Potencia
+- Responsable de asignatura: CHURA ACERO JULIO FREDY
+- Sección: GRUPO B
+
 ## Ver localmente
 
 ```bash
@@ -36,4 +43,3 @@ Este proyecto no necesita build. En Vercel usa:
 - `styles.css`: diseño visual
 - `script.js`: simulaciones, circuitos, osciloscopios y animación
 - `capturas-simulaciones/`: capturas de cada circuito
-

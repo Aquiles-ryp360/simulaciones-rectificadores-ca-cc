@@ -116,7 +116,7 @@ const CHANNELS = {
 const state = {
   caseIndex: 0,
   running: true,
-  speed: 1,
+  speed: 0.55,
   start: performance.now(),
   pausedAt: 0,
   data: new Map(),
@@ -585,7 +585,7 @@ function drawParticles(ctx, path, t, intensity, color = "#12b76a") {
   const len = pathLength(path);
   if (len <= 0 || intensity <= 0) return;
   const count = Math.max(8, Math.min(28, Math.round(9 + intensity * 22)));
-  const speed = 270 + intensity * 360;
+  const speed = 150 + intensity * 230;
   withShadow(ctx, color, 18, () => {
     ctx.fillStyle = color;
     for (let i = 0; i < count; i += 1) {
@@ -603,7 +603,7 @@ function drawFlowArrows(ctx, path, t, intensity, color = "#087443") {
   const len = pathLength(path);
   if (len <= 0 || intensity <= 0) return;
   const count = 7;
-  const speed = 190 + intensity * 260;
+  const speed = 105 + intensity * 165;
   ctx.save();
   ctx.fillStyle = color;
   ctx.strokeStyle = "rgba(255,255,255,0.84)";
@@ -882,8 +882,8 @@ function drawScope(mode, points, cursorTime) {
     ctx.fillText(`${ch.max} ${ch.unit}`, 8, y + 2);
     ctx.fillText(`${ch.min} ${ch.unit}`, 8, y + laneH - 14);
 
-    drawTrace(ctx, points, ch, padX, y, plotW, laneH, windowLength, points.length, "rgba(255,255,255,0.22)", 1.5);
     drawTrace(ctx, points, ch, padX, y, plotW, laneH, windowLength, currentIndex, ch.color, 2.6);
+    drawTraceMarker(ctx, points[currentIndex], ch, padX, y, plotW, laneH, windowLength);
 
     const live = points[currentIndex][ch.key] || 0;
     ctx.fillStyle = ch.color;
@@ -905,6 +905,22 @@ function drawScope(mode, points, cursorTime) {
   ctx.beginPath();
   ctx.arc(cursorX, 12, 4, 0, TAU);
   ctx.fill();
+  ctx.restore();
+}
+
+function drawTraceMarker(ctx, point, channel, x, y, w, h, windowLength) {
+  if (!point) return;
+  const px = x + (point.t / windowLength) * w;
+  const normalized = (point[channel.key] - channel.min) / (channel.max - channel.min);
+  const py = y + h - normalized * h;
+  ctx.save();
+  ctx.fillStyle = channel.color;
+  ctx.strokeStyle = "#101318";
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.arc(px, py, 5, 0, TAU);
+  ctx.fill();
+  ctx.stroke();
   ctx.restore();
 }
 

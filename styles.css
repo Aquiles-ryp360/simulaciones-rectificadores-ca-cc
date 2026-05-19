@@ -80,12 +80,34 @@ h1 {
   font-size: 1rem;
 }
 
+.course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  max-width: 1120px;
+}
+
+.course-meta span {
+  border: 1px solid rgba(240, 68, 56, 0.24);
+  background: var(--red-soft);
+  border-radius: 999px;
+  padding: 7px 10px;
+  color: #8f1f16;
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 .badges {
   display: flex;
+  flex: 0 0 auto;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 8px;
-  max-width: 520px;
+  min-width: 390px;
+  max-width: 560px;
 }
 
 .badges span {
@@ -427,6 +449,10 @@ canvas {
     justify-content: flex-start;
   }
 
+  .badges {
+    min-width: 0;
+  }
+
   h1 {
     font-size: 2rem;
     line-height: 1.02;
@@ -441,6 +467,11 @@ canvas {
   .badges span {
     padding: 7px 10px;
     font-size: 0.82rem;
+  }
+
+  .course-meta span {
+    white-space: normal;
+    line-height: 1.25;
   }
 
   .controls,
